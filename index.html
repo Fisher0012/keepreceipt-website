@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeepReceipt Warranty — Online Warranty Expiry Calculator &amp; Offline iOS Receipt Vault</title>
+  <meta name="description" content="Free online warranty expiration calculator and offline iOS receipt vault. Track purchase dates, get 30-day local alerts, and export claim-ready PDFs without cloud uploads.">
+  <meta name="keywords" content="warranty tracker, receipt scanner, warranty expiration calculator, paper receipt vault, Apple warranty reminder, PDF claim packet, 保証書管理, レシート管理">
+
+  <meta property="og:title" content="KeepReceipt Warranty — Online Warranty Calculator &amp; iPhone Receipt Vault">
+  <meta property="og:description" content="Paper receipts fade in 6 months. Calculate warranty end dates online and lock receipts in an encrypted, zero-cloud iPhone vault.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fisher0012.github.io/keepreceipt-website/">
+
+  <link rel="canonical" href="https://fisher0012.github.io/keepreceipt-website/">
+  <link rel="alternate" hreflang="en" href="https://fisher0012.github.io/keepreceipt-website/">
+  <link rel="alternate" hreflang="ja" href="https://fisher0012.github.io/keepreceipt-website/#ja">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KeepReceipt Warranty",
+    "operatingSystem": "iOS",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "100% on-device iOS warranty & receipt vault using Apple Vision OCR, 30-day local expiry reminders, and 1-tap claim-ready PDF packets.",
+    "url": "https://fisher0012.github.io/keepreceipt-website/"
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --teal: #0F766E;
+      --teal-dark: #0B4F4A;
+      --teal-light: #E6F4F2;
+      --bg: #F6FAF9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D5E5E2;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+    h1 { font-size: 34px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
+    .tagline { font-size: 18px; color: var(--muted); margin-bottom: 24px; }
+    .lang { font-size: 14px; margin-bottom: 22px; display: flex; gap: 10px; align-items: center; }
+    .lang button { background: #ECF4F2; border: 1px solid var(--border); color: var(--teal-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang button.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: #fff; padding: 14px 26px; border-radius: 14px; text-decoration: none; font-size: 16px; font-weight: 600; margin-bottom: 34px; }
+    .badge .price { font-size: 13px; font-weight: 400; opacity: 0.9; border-left: 1px solid rgba(255,255,255,0.4); padding-left: 10px; }
+    .calc-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 2px 14px rgba(15,118,110,0.06); margin-bottom: 36px; }
+    .calc-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .calc-head h2 { margin: 0; font-size: 20px; }
+    .calc-sub { font-size: 13px; color: var(--muted); }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+    .label { font-size: 13px; font-weight: 600; color: var(--teal-dark); margin-bottom: 6px; display: block; }
+    .input-box { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 15px; background: #F9FCFB; color: var(--text); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { border: 1px solid var(--border); background: #EFF7F5; color: var(--text); border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .results-box { background: var(--teal-light); border: 1px solid #B7DDD6; border-radius: 14px; padding: 18px 20px; margin-top: 12px; }
+    .res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .res-grid { grid-template-columns: 1fr; } }
+    .res-metric { background: #fff; border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); }
+    .res-metric .k { font-size: 12px; color: var(--muted); }
+    .res-metric .v { font-size: 20px; font-weight: 700; color: var(--teal-dark); font-variant-numeric: tabular-nums; }
+    .ics-btn { background: var(--teal); color: #fff; border: none; border-radius: 9px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    h2 { font-size: 22px; font-weight: 700; margin: 36px 0 14px; }
+    .features { list-style: none; }
+    .features li { background: var(--card); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .features li strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .features li span { font-size: 14px; color: var(--muted); }
+    .links { margin-top: 40px; display: flex; gap: 24px; flex-wrap: wrap; }
+    .links a { font-size: 14px; color: var(--teal-dark); text-decoration: none; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: #94A3B8; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="hero-label" data-i18n="heroLabel">Online Warranty Calculator &amp; Offline iOS Vault</p>
+    <h1>KeepReceipt Warranty</h1>
+    <p class="tagline" data-i18n="tagline">Thermal paper receipts fade in 6 months. Calculate warranty end dates instantly, then protect receipts 100% offline on iPhone.</p>
+
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEnBtn" class="active" data-lang="en">English</button>
+      <button type="button" id="langJaBtn" data-lang="ja">日本語</button>
+    </div>
+
+    <a class="badge" href="#calculator">
+      <span data-i18n="storeCta">iPhone App · Built for iOS 18+</span>
+      <span class="price" data-i18n="storePrice">First 3 Receipts Free · Zero Cloud</span>
+    </a>
+
+    <section id="calculator" class="calc-card" aria-label="Warranty Expiration Calculator">
+      <div class="calc-head">
+        <h2 data-i18n="calcTitle">Warranty Expiry &amp; Reminder Calculator</h2>
+        <span class="calc-sub" data-i18n="calcSub">Instant browser tool · Exports .ics reminder</span>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="label" for="itemInput" data-i18n="lblItem">Product Name</label>
+          <input id="itemInput" class="input-box" type="text" value="MacBook Pro 14 M4">
+        </div>
+        <div>
+          <label class="label" for="dateInput" data-i18n="lblDate">Purchase Date</label>
+          <input id="dateInput" class="input-box" type="date">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="label" for="priceInput" data-i18n="lblPrice">Purchase Price ($ / ¥)</label>
+          <input id="priceInput" class="input-box" type="number" min="0" step="1" value="1999">
+        </div>
+        <div>
+          <label class="label" for="leadInput" data-i18n="lblLead">Alert Lead Time (Days Before)</label>
+          <input id="leadInput" class="input-box" type="number" min="1" max="180" value="30">
+        </div>
+      </div>
+
+      <span class="label" data-i18n="lblMonths">Warranty Coverage Period</span>
+      <div class="chip-row" id="monthChips">
+        <button type="button" class="chip" data-months="6">6M</button>
+        <button type="button" class="chip active" data-months="12">12M (1 Yr)</button>
+        <button type="button" class="chip" data-months="24">24M (2 Yr)</button>
+        <button type="button" class="chip" data-months="36">36M (3 Yr)</button>
+        <button type="button" class="chip" data-months="60">60M (5 Yr)</button>
+      </div>
+
+      <div class="results-box">
+        <div class="res-grid">
+          <div class="res-metric">
+            <div class="k" data-i18n="resExpiry">Warranty Ends</div>
+            <div class="v" id="outExpiry">—</div>
+          </div>
+          <div class="res-metric">
+            <div class="k" data-i18n="resRemain">Days Remaining</div>
+            <div class="v" id="outRemain">—</div>
+          </div>
+          <div class="res-metric">
+            <div class="k" data-i18n="resAlert">30-Day Alert Date</div>
+            <div class="v" id="outAlert">—</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span id="outCostPerDay" style="font-size:13px;color:var(--teal-dark);font-weight:600;"></span>
+          <button type="button" id="downloadIcsBtn" class="ics-btn" data-i18n="btnIcs">Download Calendar Alert (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <h2 data-i18n="whyTitle">Why KeepReceipt Warranty on iPhone</h2>
+    <ul class="features">
+      <li>
+        <strong data-i18n="f1Title">On-Device Apple Vision OCR</strong>
+        <span data-i18n="f1Body">Automatically extracts store name, purchase date, total amount, and serial number in 3 seconds — images never leave your iPhone.</span>
+      </li>
+      <li>
+        <strong data-i18n="f2Title">Multi-Stage Local Expiry Alerts</strong>
+        <span data-i18n="f2Body">Get reminded 30 days, 7 days, and 1 day before manufacturer coverage expires so you can claim repairs or battery replacements in time.</span>
+      </li>
+      <li>
+        <strong data-i18n="f3Title">1-Tap Claim-Ready PDF &amp; ZIP Backups</strong>
+        <span data-i18n="f3Body">Export a formatted Warranty Claim Packet PDF with the original receipt photo attached, or archive your entire vault as an offline ZIP.</span>
+      </li>
+      <li>
+        <strong data-i18n="f4Title">Zero Ads. Zero Accounts. Zero Cloud Fees.</strong>
+        <span data-i18n="f4Body">Try your first 3 receipts free with no sign-up wall. Unlock unlimited storage &amp; PDF claims with a $19.99/yr (3-day trial) or $29.99 lifetime pass.</span>
+      </li>
+    </ul>
+
+    <div class="links">
+      <a href="privacy.html" data-i18n="linkPrivacy">Privacy Policy</a>
+      <a href="support.html" data-i18n="linkSupport">Support &amp; FAQ</a>
+      <a href="https://fisher0012.github.io/paperlens/">PaperLens</a>
+      <a href="https://fisher0012.github.io/fasttimer-website/">Fasting Ratio</a>
+    </div>
+
+    <footer>KeepReceipt Warranty &copy; 2026 Donnie · 100% On-Device Privacy</footer>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        heroLabel: "Online Warranty Calculator & Offline iOS Vault",
+        tagline: "Thermal paper receipts fade in 6 months. Calculate warranty end dates instantly, then protect receipts 100% offline on iPhone.",
+        storeCta: "iPhone App · Built for iOS 18+",
+        storePrice: "First 3 Receipts Free · Zero Cloud",
+        calcTitle: "Warranty Expiry & Reminder Calculator",
+        calcSub: "Instant browser tool · Exports .ics reminder",
+        lblItem: "Product Name",
+        lblDate: "Purchase Date",
+        lblPrice: "Purchase Price ($ / ¥)",
+        lblLead: "Alert Lead Time (Days Before)",
+        lblMonths: "Warranty Coverage Period",
+        resExpiry: "Warranty Ends",
+        resRemain: "Days Remaining",
+        resAlert: "Reminder Date",
+        btnIcs: "Download Calendar Alert (.ics)",
+        whyTitle: "Why KeepReceipt Warranty on iPhone",
+        f1Title: "On-Device Apple Vision OCR",
+        f1Body: "Automatically extracts store name, purchase date, total amount, and serial number in 3 seconds — images never leave your iPhone.",
+        f2Title: "Multi-Stage Local Expiry Alerts",
+        f2Body: "Get reminded 30 days, 7 days, and 1 day before manufacturer coverage expires so you can claim repairs or battery replacements in time.",
+        f3Title: "1-Tap Claim-Ready PDF & ZIP Backups",
+        f3Body: "Export a formatted Warranty Claim Packet PDF with the original receipt photo attached, or archive your entire vault as an offline ZIP.",
+        f4Title: "Zero Ads. Zero Accounts. Zero Cloud Fees.",
+        f4Body: "Try your first 3 receipts free with no sign-up wall. Unlock unlimited storage & PDF claims with a $19.99/yr (3-day trial) or $29.99 lifetime pass.",
+        linkPrivacy: "Privacy Policy",
+        linkSupport: "Support & FAQ"
+      },
+      ja: {
+        heroLabel: "オンライン保証期限計算ツール ＆ オフライン保証書ボールト",
+        tagline: "感熱紙レシートは半年で消えます。保証期限を即座に計算し、iPhone内でクラウド送信ゼロの安全保管を。",
+        storeCta: "iPhoneアプリ · iOS 18+ 対応",
+        storePrice: "最初の3枚まで無料 · アカウント不要",
+        calcTitle: "保証期限・通知日シミュレーター",
+        calcSub: "登録不要 · カレンダー(.ics)書き出し対応",
+        lblItem: "製品名",
+        lblDate: "購入日",
+        lblPrice: "購入金額 ($ / ¥)",
+        lblLead: "事前通知日数（日前）",
+        lblMonths: "保証期間",
+        resExpiry: "保証終了日",
+        resRemain: "残り日数",
+        resAlert: "通知予定日",
+        btnIcs: "カレンダー通知(.ics)を保存",
+        whyTitle: "KeepReceipt Warranty が選ばれる理由",
+        f1Title: "iPhone完結の Apple Vision OCR",
+        f1Body: "レシート撮影から3秒で店舗名・購入日・合計金額・製造番号を自動抽出。画像は外部サーバーへ一切送信しません。",
+        f2Title: "30日前・7日前・前日の自動リマインダー",
+        f2Body: "メーカー保証や延長保証が切れる前にローカル通知でお知らせ。バッテリー交換や初期不良対応を逃しません。",
+        f3Title: "修理請求用PDF ＆ ZIP一括バックアップ",
+        f3Body: "原本写真を添えた請求用PDFを1タップ出力。全レシートデータのオフラインZIPアーカイブにも対応。",
+        f4Title: "広告ゼロ・会員登録ゼロ",
+        f4Body: "最初の3件まで無料でお試し可能。年額 $19.99（3日間無料トライアル付）または買い切り $29.99 で無制限に保護。",
+        linkPrivacy: "プライバシーポリシー",
+        linkSupport: "サポート・FAQ"
+      }
+    };
+
+    let currentLang = "en";
+    let selectedMonths = 12;
+
+    const dateEl = document.getElementById("dateInput");
+    const today = new Date();
+    const defaultPurchase = new Date(today.getFullYear(), today.getMonth() - 3, today.getDate());
+    dateEl.value = defaultPurchase.toISOString().slice(0, 10);
+
+    function formatDate(d) {
+      return d.toISOString().slice(0, 10);
+    }
+
+    function recalc() {
+      const base = new Date(dateEl.value + "T00:00:00");
+      if (isNaN(base.getTime())) return;
+      const expiry = new Date(base);
+      expiry.setMonth(expiry.getMonth() + selectedMonths);
+
+      const lead = Math.max(1, parseInt(document.getElementById("leadInput").value || "30", 10));
+      const alertDate = new Date(expiry);
+      alertDate.setDate(alertDate.getDate() - lead);
+
+      const nowMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const diffDays = Math.round((expiry - nowMidnight) / (1000 * 60 * 60 * 24));
+
+      document.getElementById("outExpiry").textContent = formatDate(expiry);
+      document.getElementById("outRemain").textContent = diffDays >= 0
+        ? (currentLang === "ja" ? `${diffDays} 日` : `${diffDays} days`)
+        : (currentLang === "ja" ? "期限切れ" : "Expired");
+      document.getElementById("outAlert").textContent = formatDate(alertDate);
+
+      const price = parseFloat(document.getElementById("priceInput").value || "0");
+      const totalDays = Math.max(1, Math.round((expiry - base) / (1000 * 60 * 60 * 24)));
+      const perDay = price > 0 ? (price / totalDays).toFixed(2) : "0.00";
+      document.getElementById("outCostPerDay").textContent = currentLang === "ja"
+        ? `1日あたりの保証保護価値: ${perDay} / 日`
+        : `Coverage value: ${perDay} / day across ${totalDays} days`;
+
+      return { expiry, alertDate };
+    }
+
+    document.getElementById("monthChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#monthChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      selectedMonths = parseInt(btn.dataset.months, 10);
+      recalc();
+    });
+
+    ["dateInput", "priceInput", "leadInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", recalc);
+    });
+
+    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+      const res = recalc();
+      if (!res) return;
+      const item = document.getElementById("itemInput").value || "Warranty Item";
+      const dtStr = formatDate(res.alertDate).replace(/-/g, "");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//KeepReceipt//Warranty Calculator//EN",
+        "BEGIN:VEVENT",
+        `DTSTART;VALUE=DATE:${dtStr}`,
+        `SUMMARY:Warranty Expiring Soon - ${item}`,
+        `DESCRIPTION:Warranty ends on ${formatDate(res.expiry)}. Generated by KeepReceipt Warranty.`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "warranty-reminder.ics";
+      a.click();
+    });
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+      document.getElementById("langJaBtn").classList.toggle("active", lang === "ja");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      recalc();
+    }
+
+    document.getElementById("langEnBtn").addEventListener("click", () => setLang("en"));
+    document.getElementById("langJaBtn").addEventListener("click", () => setLang("ja"));
+
+    if (window.location.hash === "#ja") setLang("ja");
+    recalc();
+  </script>
+</body>
+</html>
